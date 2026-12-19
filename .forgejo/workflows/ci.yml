@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: aio
+    env:
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Run crate tests
+        run: cargo test --manifest-path crates/redactor/Cargo.toml --all-features
+
+      - name: Verify package contents
+        run: cargo package --manifest-path crates/redactor/Cargo.toml --allow-dirty
