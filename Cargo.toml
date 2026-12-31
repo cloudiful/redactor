@@ -32,7 +32,7 @@ serde_yaml = "0.9.34"
 server = { package = "cloudiful-server", version = "0.2.7", default-features = false, features = ["axum"] }
 sha2 = "0.11.0"
 thiserror = "2.0.18"
-tokio = { version = "1.52.3", features = [ "fs", "macros", "rt-multi-thread", "signal", "net", "sync" ] }
+tokio = { version = "1.53.3", features = [ "fs", "macros", "rt-multi-thread", "signal", "net", "sync" ] }
 tower = { version = "0.5.3", features = ["util"] }
 utoipa = "5.5.0"
 utoipa-axum = "0.2.0"
